@@ -58,7 +58,7 @@ export class Calendar {
     highlightedDays: [],
 
     breakpoint: null,
-    
+
     dropdowns: {
       minYear: 1990,
       // tslint:disable-next-line: object-literal-sort-keys
@@ -329,17 +329,17 @@ export class Calendar {
       monthYear.innerHTML = String(date.getFullYear());
       monthAndYear.appendChild(monthYear);
     }
-    
-      const previousMonthButton = document.createElement('a');
-      previousMonthButton.href = '#';
-      previousMonthButton.className = style.buttonPreviousMonth;
-      previousMonthButton.innerHTML = this.options.buttonText.previousMonth;
-      if ((new Date(date.toDateString()).getMonth() <= new Date().getMonth()) && 
-        (new Date(date.toDateString()).getFullYear() <= new Date().getFullYear())){
-        previousMonthButton.classList.add(style.buttonLockedMonth)
-      } else {
-        previousMonthButton.classList.remove(style.buttonLockedMonth)
-      }
+
+    const previousMonthButton = document.createElement('a');
+    previousMonthButton.href = '#';
+    previousMonthButton.className = style.buttonPreviousMonth;
+    previousMonthButton.innerHTML = this.options.buttonText.previousMonth;
+    if ((new Date(date.toDateString()).getMonth() <= new Date().getMonth()) &&
+      (new Date(date.toDateString()).getFullYear() <= new Date().getFullYear())) {
+      previousMonthButton.classList.add(style.buttonLockedMonth)
+    } else {
+      previousMonthButton.classList.remove(style.buttonLockedMonth)
+    }
 
     const nextMonthButton = document.createElement('a');
     nextMonthButton.href = '#';
@@ -526,14 +526,14 @@ export class Calendar {
     }
 
     if (this.options.lockPastDays) {
-      if (new Date(date.toDateString()) <= new Date(new Date().setDate(new Date().getDate()-1))){
+      if (new Date(date.toDateString()) <= new Date(new Date().setDate(new Date().getDate() - 1))) {
         // if the given day is past, mark it as locked
         day.classList.add(style.isLocked);
       }
     }
 
     if (this.options.lockDaysAfterDate != '') {
-      if (new Date(date.toDateString()) >= new Date(this.options.lockDaysAfterDate)){
+      if (new Date(date.toDateString()) >= new Date(this.options.lockDaysAfterDate)) {
         // if the given day is past the given date, mark it as locked
         day.classList.add(style.isLocked);
       }
@@ -578,14 +578,14 @@ export class Calendar {
         || (isBookedBefore && isBookedAfter)
         || (this.datePicked.length === 1 && isBookedBefore && booked)
         || (this.datePicked.length === 1 && isBookedAfter && booked);
-      
+
       // Check in date appears as anavailable 
       const isCheckInDate = (isBookedAfter && !isBookedBefore && isCheckIn);
 
       // Check in date can be selected as checkout if datepicked[0] is before checkin date
-      const checkInAsCheckout = this.datePicked.length === 1 
-      && (new Date(this.datePicked[0].toDateString()) < new Date(date.toDateString())) 
-      && (isBookedAfter && !isBookedBefore && isCheckIn);
+      const checkInAsCheckout = this.datePicked.length === 1
+        && (new Date(this.datePicked[0].toDateString()) < new Date(date.toDateString()))
+        && (isBookedAfter && !isBookedBefore && isCheckIn);
 
       // Checkout Date can be selected as Checkin
       const isCheckoutDate = (!isBookedAfter && isBookedBefore && isCheckOut);
@@ -609,17 +609,17 @@ export class Calendar {
 
     // When Check in date is selected as checkout, the rest of the days are marked us unavailable
     if (this.datePicked.length === 1
-      && this.options.bookedDays.length && this.options.tempLockDaysAfter != ''){
-        if (new Date(this.options.tempLockDaysAfter) < new Date(date.toDateString())){
-          day.classList.add(style.isLocked);
-        }
+      && this.options.bookedDays.length && this.options.tempLockDaysAfter != '') {
+      if (new Date(this.options.tempLockDaysAfter) < new Date(date.toDateString())) {
+        day.classList.add(style.isLocked);
+      }
     }
 
     if (this.options.disableWeekends
       && (date.getDay() === 6 || date.getDay() === 0)) {
       day.classList.add(style.isLocked);
     }
-    
+
     if (this.options.onlySaturdays
       && (date.getDay() !== 6)) {
       day.classList.add(style.isDayOfWeek);
@@ -697,7 +697,7 @@ export class Calendar {
       }).length;
   }
 
-  private weekdayName(day, representation = 'short') {
+  private weekdayName(day: number, representation: 'short' | 'long' | 'narrow' = 'short') {
     return new Date(1970, 0, day, 12, 0, 0, 0)
       .toLocaleString(this.options.lang, { weekday: representation });
   }
